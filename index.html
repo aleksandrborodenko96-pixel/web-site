@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RALSEI WORLD 💚</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --green:#62efa0;
+ --pink:#ff79d9;
+ --purple:#a98bff;
+ --bg:#100a29;
+ --panel:rgba(255,255,255,.075);
+ --text:#f4efff;
+ --muted:#c0b5df;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ background:linear-gradient(135deg,#100a29,#24114d,#101c43,#100a29);
+ background-size:400% 400%;
+ animation:bg 18s ease infinite;
+ color:var(--text);
+ font-family:Comfortaa,cursive;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+@keyframes bg{50%{background-position:100% 50%}}
+nav{
+ position:sticky;top:0;z-index:50;
+ background:rgba(13,7,34,.9);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff25;
+ padding:17px 5%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{font-family:'Press Start 2P';font-size:15px;color:var(--green)}
+.logo span{color:var(--pink)}
+nav a{
+ color:var(--muted);text-decoration:none;
+ font-size:13px;font-weight:bold;margin:5px 8px
+}
+nav a:hover{color:var(--pink)}
+header{
+ min-height:85vh;padding:60px 7%;
+ display:flex;align-items:center;
+ justify-content:center;gap:55px;flex-wrap:wrap
+}
+.hero-text{max-width:550px}
+.hero-text h1{
+ font-family:'Press Start 2P';
+ font-size:clamp(25px,5vw,47px);
+ line-height:1.6;
+ background:linear-gradient(90deg,var(--green),white,var(--pink));
+ color:transparent;background-clip:text
+}
+.hero-text p{
+ color:var(--muted);line-height:1.9;
+ font-size:17px;margin:20px 0 28px
+}
+.hero-img{
+ width:min(340px,80vw);height:380px;
+ object-fit:contain;
+ filter:drop-shadow(0 0 25px #62efa055);
+ animation:float 4s ease-in-out infinite
+}
+@keyframes float{50%{transform:translateY(-15px)}}
+.btn{
+ display:inline-block;padding:13px 22px;
+ border:0;border-radius:30px;
+ background:linear-gradient(90deg,var(--green),var(--pink));
+ color:#160d37;font-weight:bold;
+ font-family:Comfortaa;cursor:pointer;
+ text-decoration:none;transition:.25s
+}
+.btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 0 20px #ff79d966}
+section{padding:75px 6%;position:relative}
+h2{
+ font-family:'Press Start 2P';
+ color:var(--green);font-size:clamp(16px,3vw,24px);
+ text-align:center;margin-bottom:38px;line-height:1.8
+}
+h2 span{color:var(--pink)}
+.cards,.gallery{
+ max-width:1200px;margin:auto;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:22px
+}
+.card,.art,.corner,.music-card,.about{
+ background:var(--panel);
+ border:1px solid #ffffff20;
+ border-radius:20px;padding:20px;
+ backdrop-filter:blur(10px);
+ transition:.3s
+}
+.card:hover,.art:hover{
+ transform:translateY(-6px);
+ border-color:var(--pink);
+ box-shadow:0 12px 30px #ff79d922
+}
+.card img{
+ width:100%;height:220px;object-fit:contain;
+ margin-bottom:15px
+}
+.card h3{color:var(--pink);margin-bottom:10px}
+.card p{color:var(--muted);line-height:1.7;font-size:14px}
+.gallery{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.art{padding:10px;overflow:hidden}
+.art img{
+ width:100%;height:245px;object-fit:contain;
+ border-radius:12px;transition:.4s
+}
+.art:hover img{transform:scale(1.06)}
+.art p{text-align:center;padding:12px 4px;color:var(--green);font-weight:bold;font-size:13px}
+.music-card{
+ max-width:780px;margin:18px auto;
+ display:flex;align-items:center;gap:22px;flex-wrap:wrap
+}
+.music-card img{width:140px;height:140px;object-fit:contain}
+.music-info{flex:1;min-width:220px}
+.music-info h3{color:var(--pink);margin-bottom:10px}
+.music-info p{color:var(--muted);line-height:1.7;font-size:14px}
+audio{width:100%;margin:12px 0}
+input[type=file]{max-width:100%;color:var(--muted)}
+.corner{
+ max-width:850px;margin:auto;text-align:center;padding:30px
+}
+.corner img{width:220px;height:220px;object-fit:contain}
+.corner h3{color:var(--green);margin:15px}
+.corner p{color:var(--muted);line-height:1.8;margin:12px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:20px}
+.about{max-width:800px;margin:auto;text-align:center}
+.about p{color:var(--muted);line-height:1.9}
+footer{
+ text-align:center;padding:35px;
+ border-top:1px solid #ffffff22;color:var(--muted)
+}
+footer b{color:var(--green)}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:none}
+.egg{cursor:pointer;color:transparent}
+.egg:hover{color:var(--pink)}
+.fall{
+ position:fixed;top:-80px;z-index:1;
+ pointer-events:none;object-fit:contain;
+ animation:fall linear forwards
+}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:0}}
+#counter{
+ position:fixed;bottom:12px;left:12px;
+ z-index:55;background:#100a29dd;
+ border:1px solid #ffffff33;border-radius:25px;
+ padding:9px 13px;font-size:12px
+}
+#toast{
+ position:fixed;top:18%;left:50%;
+ transform:translate(-50%,-25px);
+ opacity:0;pointer-events:none;z-index:90;
+ width:min(90%,430px);padding:22px;
+ text-align:center;background:#241044;
+ border:2px solid var(--purple);border-radius:18px;
+ box-shadow:0 0 30px #a98bff66;transition:.4s
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+ position:fixed;inset:0;z-index:100;
+ background:#050314eF;
+ display:none;align-items:center;
+ justify-content:center;padding:15px
+}
+.modal.open{display:flex}
+.modal-box{
+ width:min(95%,520px);max-height:90vh;
+ overflow:auto;text-align:center;padding:28px;
+ background:linear-gradient(145deg,#281650,#100a29);
+ border:2px solid var(--pink);border-radius:24px;
+ box-shadow:0 0 40px #ff79d933;
+ position:relative
+}
+.modal-box h3{
+ color:var(--green);font-family:'Press Start 2P';
+ font-size:14px;line-height:1.8;margin:15px 0
+}
+.close{
+ position:absolute;right:13px;top:8px;
+ border:0;background:none;color:white;
+ font-size:30px;cursor:pointer
+}
+.dance-gif{
+ display:block;width:min(100%,310px);
+ max-height:350px;object-fit:contain;
+ margin:15px auto;border-radius:12px
+}
+.safe-door{
+ width:145px;height:145px;margin:15px auto;
+ border:9px ridge #aaa;
+ border-radius:50%;
+ background:radial-gradient(circle,#aaa 0 12%,#34334b 13% 48%,#888 49% 55%,#242238 56%);
+ display:grid;place-items:center;
+ box-shadow:0 0 25px #000 inset
+}
+.safe-door span{font-size:40px}
+.safe-input{
+ padding:13px;width:175px;
+ background:#100a29;border:1px solid var(--pink);
+ color:white;border-radius:12px;
+ text-align:center;font-size:22px;letter-spacing:7px
+}
+.safe-message{color:var(--pink);min-height:28px;margin:12px}
+.hint{font-size:11px;color:#958bb7;margin-top:12px}
+#reward[hidden]{display:none}
+#reward{margin-top:22px;padding-top:15px;border-top:1px solid #ffffff33}
+#reward p{color:var(--green);line-height:1.8}
+@media(max-width:650px){
+ nav{justify-content:center}
+ nav div:last-child{text-align:center;line-height:2}
+ header{text-align:center}
+ .music-card{justify-content:center;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">RALSEI <span>WORLD</span> 🍬</div>
+ <div>
+  <a href="#home">Главная</a>
+  <a href="#cards">Карточки</a>
+  <a href="#gallery">Арты</a>
+  <a href="#music">Музыка</a>
+  <a href="#corner">Уголок</a>
+ </div>
+</nav>
+
+<header id="home">
+ <div class="hero-text">
+  <h1>МИР<br>РАЛСЕЯ 💚</h1>
+  <p>Добро пожаловать в волшебный уголок принца Тёмного мира! Здесь живут милые арты, музыка, секреты и много конфеток.</p>
+  <a class="btn" href="#gallery">Смотреть арты ✨</a>
+ </div>
+ <img class="hero-img" src="https://deltarune.wiki/images/Ralsei_artwork_Famitsu.png" alt="Ралсей">
+</header>
+
+<section id="cards">
+ <h2>КАРТОЧКИ <span>РАЛСЕЯ</span></h2>
+ <div class="cards">
+  <div class="card reveal">
+   <img src="https://deltarune.wiki/images/Ralsei_artwork_Famitsu.png" alt="Ралсей">
+   <h3>Принц 💚</h3>
+   <p>Добрый и милый принц Тёмного мира.</p>
+  </div>
+  <div class="card reveal">
+   <img src="https://deltarune.wiki/images/Ralsei_overworld.png" alt="Ралсей">
+   <h3>Маленький Ралсей 🍬</h3>
+   <p>Самый уютный волшебник на свете.</p>
+  </div>
+  <div class="card reveal">
+   <img src="https://deltarune.wiki/images/Ralsei_sprite.png" alt="Ралсей">
+   <h3>Пиксельный герой 🎮</h3>
+   <p>Готов к новым приключениям!</p>
+  </div>
+ </div>
+</section>
+
+<section id="gallery">
+ <h2>БОЛЬШАЯ <span>ГАЛЕРЕЯ</span> 🎨</h2>
+ <div class="gallery">
+  <div class="art reveal">
+   <img src="https://deltarune.wiki/images/Ralsei_artwork_Famitsu.png" alt="Ралсей">
+   <p>Принц Тёмного мира</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://deltarune.wiki/images/Ralsei_overworld.png" alt="Ралсей">
+   <p>Ралсей в путешествии</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://deltarune.wiki/images/Ralsei_sprite.png" alt="Ралсей">
+   <p>Пиксельный Ралсей</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://deltarune.wiki/images/Ralsei_face.png" alt="Ралсей">
+   <p>Милое личико 💚</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://image.qwenlm.ai/public_source/915bef6d-f0ce-4f5f-99d2-74905c0b122e/23df47821-a1b4-482d-a731-a90487cc2f0c5661.png" alt="Ралсей">
+   <p>Ралсей в другом образе</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://image.qwenlm.ai/public_source/915bef6d-f0ce-4f5f-99d2-74905c0b122e/028a91b5b-0aac-4e77-ad09-eb9d941442839151.png" alt="Ралсей">
+   <p>Маленький герой</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://image.qwenlm.ai/public_source/915bef6d-f0ce-4f5f-99d2-74905c0b122e/13df47821-a1b4-482d-a731-a90487cc2f0c5246.png" alt="Ралсей">
+   <p>Чиби Ралсей</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://image.qwenlm.ai/public_source/915bef6d-f0ce-4f5f-99d2-74905c0b122e/33df47821-a1b4-482d-a731-a90487cc2f0c9503.png" alt="Ралсей">
+   <p>Ралсей 3D</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://image.qwenlm.ai/public_source/915bef6d-f0ce-4f5f-99d2-74905c0b122e/03df47821-a1b4-482d-a731-a90487cc2f0c8531.png" alt="Ралсей">
+   <p>Волшебный Ралсей ✨</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://image.qwenlm.ai/public_source/915bef6d-f0ce-4f5f-99d2-74905c0b122e/228a91b5b-0aac-4e77-ad09-eb9d941442832745.png" alt="Ралсей">
+   <p>Фан-арт 🌈</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://deltarune.wiki/images/Ralsei_artwork_Famitsu.png" alt="Ралсей">
+   <p>Ралсей улыбается</p>
+  </div>
+  <div class="art reveal">
+   <img src="https://deltarune.wiki/images/Ralsei_sprite.png" alt="Ралсей">
+   <p>Маленький принц</p>
+  </div>
+ </div>
+</section>
+
+<section id="music">
+ <h2>МУЗЫКА <span>РАЛСЕЯ</span> 🎵</h2>
+ <div class="music-card">
+  <img src="https://deltarune.wiki/images/Ralsei_artwork_Famitsu.png" alt="Ралсей">
+  <div class="music-info">
+   <h3>Field of Hopes and Dreams</h3>
+   <p>Музыка из Deltarune. Наслаждайся атмосферой Тёмного мира!</p>
+   <audio id="mainMusic" controls>
+    <source src="Field%20of%20Hopes%20and%20Dreams.mp3" type="audio/mpeg">
+   </audio>
+   <p>Выбрать MP3 с устройства:</p>
+   <input type="file" id="musicFile" accept="audio/*">
+   <p id="musicStatus">Если музыка не загрузилась, выбери свой MP3.</p>
+  </div>
+ </div>
+ <div class="music-card">
+  <img src="https://deltarune.wiki/images/Ralsei_artwork_Famitsu.png" alt="Ралсей">
+  <div class="music-info">
+   <h3>Тёмный фонтан 🌊</h3>
+   <p>Звуковая атмосфера таинственного мира.</p>
+   <audio controls id="fountainAudio">
+    <source src="https://www.myinstants.com/media/sounds/deltarune-dark-fountain-open.mp3" type="audio/mpeg">
+   </audio>
+  </div>
+ </div>
+</section>
+
+<section id="corner">
+ <h2>УГОЛОК <span>РАЛСЕЯ</span> 🍬</h2>
+ <div class="corner reveal">
+  <img src="https://deltarune.wiki/images/Ralsei_artwork_Famitsu.png" alt="Ралсей">
+  <h3>Привет! Я Ралсей! 💚</h3>
+  <p>Рад, что ты заглянул ко мне. Надеюсь, тебе здесь уютно!</p>
+  <p>У меня для тебя есть несколько секретов...</p>
+  <div class="actions">
+   <button class="btn" id="surpriseButton">Сюрприз ✨</button>
+   <button class="btn" id="danceButton">💃 Танец Ралсея</button>
+   <button class="btn" id="safeButton">🔐 Секретный сейф</button>
+  </div>
+  <p id="message">Ралсей приготовил сюрприз!</p>
+ </div>
+</section>
+
+<section>
+ <div class="about">
+  <h2>О <span>САЙТЕ</span></h2>
+  <p>Фан-страница, посвящённая Ралсею из Deltarune. Сделано с любовью, конфетками и огромным количеством зелёного цвета! 💚</p>
+ </div>
+</section>
+
+<footer>
+ <p>Сделано с 💚 для Ралсея 🍬</p>
+ <p style="margin-top:12px">Секретная пасхалка: <span class="egg" id="egg">зюзя</span></p>
+</footer>
+
+<!-- ОКНО ТАНЦА -->
+<div class="modal" id="danceModal">
+ <div class="modal-box">
+  <button class="close" data-close="danceModal">×</button>
+  <h3>РАLСЕЙ ТАНЦУЕТ! 💃</h3>
+  <img class="dance-gif" src="ralsei-deltarune.gif" alt="Танцующий Ралсей в розовом платье">
+  <p>Какой прекрасный танец! 💚</p>
+ </div>
+</div>
+
+<!-- СЕКРЕТНЫЙ СЕЙФ -->
+<div class="modal" id="safeModal">
+ <div class="modal-box">
+  <button class="close" data-close="safeModal">×</button>
+  <h3>СЕКРЕТНЫЙ СЕЙФ 🔐</h3>
+  <div class="safe-door"><span id="lockIcon">🔒</span></div>
+  <p>Введи четырёхзначный код:</p>
+  <form id="safeForm">
+   <input class="safe-input" id="safeCode" type="password" maxlength="4" inputmode="numeric" placeholder="••••" required>
+   <br>
+   <button class="btn" style="margin-top:15px">Открыть сейф</button>
+  </form>
+  <p class="safe-message" id="safeMessage"></p>
+  <p class="hint">Подсказка: секрет спрятан в исходном коде сайта...</p>
+
+  <div id="reward" hidden>
+   <h3>СЕЙФ ОТКРЫТ!!! 🎉</h3>
+   <img class="dance-gif" src="ralsei-deltarune.gif" alt="Твой GIF Ралсея">
+   <p>СЮРПРИЗ! РАЛСЕЙ ТАНЦУЕТ ДЛЯ ТЕБЯ! 💚🍬</p>
+  </div>
+ </div>
+</div>
+
+<div id="counter">🌧️ Упало: <b id="count">0</b></div>
+<div id="toast">🌊 ТЁМНЫЙ ФОНТАН ОТКРЫТ! РАЛСЕИ ПОЛЕТЕЛИ! 🍬</div>
+
+<script>
+const GIF='ralsei-deltarune.gif';
+
+const pictures=[
+ 'https://deltarune.wiki/images/Ralsei_artwork_Famitsu.png',
+ 'https://deltarune.wiki/images/Ralsei_overworld.png',
+ 'https://deltarune.wiki/images/Ralsei_sprite.png',
+ 'https://deltarune.wiki/images/Ralsei_face.png'
+];
+
+let fallen=0;
+const count=document.getElementById('count');
+
+// Падающие Ралсеи
+function rain(){
+ if(document.querySelectorAll('.fall').length>35)return;
+ const img=document.createElement('img');
+ img.className='fall';
+ img.src=pictures[Math.floor(Math.random()*pictures.length)];
+ const size=35+Math.random()*45;
+ img.style.width=size+'px';
+ img.style.height=size+'px';
+ img.style.left=Math.random()*95+'vw';
+ img.style.animationDuration=(6+Math.random()*6)+'s';
+ img.style.setProperty('--dx',(Math.random()*200-100)+'px');
+ img.style.setProperty('--rot',(Math.random()*700-350)+'deg');
+ img.onerror=()=>img.remove();
+ document.body.appendChild(img);
+ fallen++;
+ count.textContent=fallen;
+ setTimeout(()=>img.remove(),13000);
+}
+setInterval(rain,700);
+
+// Сюрприз
+document.getElementById('surpriseButton').onclick=()=>{
+ const messages=[
+  'Ралсей обнимает тебя! 💚',
+  'Ты получил конфетку! 🍬',
+  'Ты лучший друг Ралсея! ✨',
+  'Ралсей желает тебе хорошего дня!',
+  'Магия добра активирована! 🌟'
+ ];
+ document.getElementById('message').textContent=
+ messages[Math.floor(Math.random()*messages.length)];
+};
+
+// Модальные окна
+const danceModal=document.getElementById('danceModal');
+const safeModal=document.getElementById('safeModal');
+
+document.getElementById('danceButton').onclick=()=>{
+ danceModal.classList.add('open');
+};
+document.getElementById('safeButton').onclick=()=>{
+ safeModal.classList.add('open');
+ document.getElementById('safeCode').focus();
+};
+
+document.querySelectorAll('[data-close]').forEach(btn=>{
+ btn.onclick=()=>document.getElementById(btn.dataset.close).classList.remove('open');
+});
+
+document.querySelectorAll('.modal').forEach(modal=>{
+ modal.addEventListener('click',e=>{
+  if(e.target===modal)modal.classList.remove('open');
+ });
+});
+
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'));
+ }
+});
+
+// Код сейфа — 2714
+const secretCode=[50,55,49,52].map(x=>String.fromCharCode(x)).join('');
+
+document.getElementById('safeForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const value=document.getElementById('safeCode').value;
+ const message=document.getElementById('safeMessage');
+
+ if(value===secretCode){
+  message.textContent='ЩЁЛК! СЕЙФ ОТКРЫТ! 🎉';
+  document.getElementById('lockIcon').textContent='🔓';
+  document.getElementById('reward').hidden=false;
+ }else{
+  message.textContent='Неверный код! Попробуй ещё раз.';
+ }
+});
+
+// Пасхалка Тёмного фонтана
+document.getElementById('egg').onclick=()=>{
+ const toast=document.getElementById('toast');
+ toast.classList.add('show');
+ const audio=document.getElementById('fountainAudio');
+ audio.currentTime=0;
+ audio.play().catch(()=>{});
+ for(let i=0;i<30;i++){
+  const img=document.createElement('img');
+  img.className='fall';
+  img.src=pictures[Math.floor(Math.random()*pictures.length)];
+  img.style.width='45px';
+  img.style.left=Math.random()*100+'vw';
+  img.style.animationDuration='3s';
+  img.style.setProperty('--dx',(Math.random()*400-200)+'px');
+  img.style.setProperty('--rot','360deg');
+  document.body.appendChild(img);
+  setTimeout(()=>img.remove(),4000);
+ }
+ setTimeout(()=>toast.classList.remove('show'),3500);
+};
+
+// Музыка с устройства
+let musicUrl=null;
+const fileInput=document.getElementById('musicFile');
+const player=document.getElementById('mainMusic');
+fileInput.addEventListener('change',()=>{
+ const file=fileInput.files[0];
+ if(!file)return;
+ if(!file.type.startsWith('audio/')){
+  document.getElementById('musicStatus').textContent='Выбери аудиофайл!';
+  return;
+ }
+ if(musicUrl)URL.revokeObjectURL(musicUrl);
+ musicUrl=URL.createObjectURL(file);
+ player.src=musicUrl;
+ player.load();
+ document.getElementById('musicStatus').textContent='Загружено: '+file.name+' 💚';
+});
+window.addEventListener('beforeunload',()=>{
+ if(musicUrl)URL.revokeObjectURL(musicUrl);
+});
+
+// Плавное появление элементов
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)entry.target.classList.add('show');
+ });
+},{threshold:.1});
+
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
+
